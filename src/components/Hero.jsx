@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, Calendar } from 'lucide-react';
 import luxuryImg from '../assets/luxury.png';
 
-const Hero = () => {
+const Hero = ({ openModal }) => {
     return (
         <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-primary-white">
             {/* Background Decorative Elements */}
@@ -31,14 +31,14 @@ const Hero = () => {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                            <a
-                                href="#appointment"
+                            <button
+                                onClick={(e) => { e.preventDefault(); openModal(); }}
                                 className="bg-primary-navy hover:bg-primary-accent text-white px-8 py-4 rounded-full font-semibold transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2 group"
                             >
                                 <Calendar size={20} />
                                 <span>Book a Consultation</span>
                                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                            </a>
+                            </button>
                             <a
                                 href="#services"
                                 className="bg-white border-2 border-primary-navy text-primary-navy hover:bg-gray-50 px-8 py-4 rounded-full font-semibold transition-all flex items-center justify-center"

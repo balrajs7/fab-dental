@@ -1,7 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Star } from 'lucide-react';
 
 const Contact = () => {
+    const [formData, setFormData] = useState({
+        name: '',
+        phone: '',
+        service: 'Select Service'
+    });
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const { name, phone, service } = formData;
+
+        const text = `Hi Fab Dental, I want to book a consultation.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Service:* ${service !== 'Select Service' ? service : 'Not specified'}`;
+        const encodedText = encodeURIComponent(text);
+
+        window.open(`https://wa.me/916361715396?text=${encodedText}`, '_blank');
+    };
     return (
         <section id="contact" className="py-24 bg-white relative">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -68,19 +87,19 @@ const Contact = () => {
 
                         <div id="appointment" className="pt-8 border-t border-gray-200">
                             <h3 className="text-2xl font-bold text-primary-navy font-serif mb-6">Request an Appointment</h3>
-                            <form className="space-y-4">
+                            <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <input type="text" placeholder="Your Name" className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all" />
-                                    <input type="tel" placeholder="Phone Number" className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all" />
+                                    <input type="text" name="name" required value={formData.name} onChange={handleChange} placeholder="Your Name" className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all" />
+                                    <input type="tel" name="phone" required value={formData.phone} onChange={handleChange} placeholder="Phone Number" className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all" />
                                 </div>
-                                <select className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all text-gray-500">
-                                    <option>Select Service</option>
-                                    <option>Pediatric Dentistry</option>
-                                    <option>Aesthetic Dentistry</option>
-                                    <option>Implant Prosthodontics</option>
-                                    <option>General Consultation</option>
+                                <select name="service" value={formData.service} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-gold focus:border-transparent transition-all text-gray-500">
+                                    <option value="Select Service">Select Service</option>
+                                    <option value="Pediatric Dentistry">Pediatric Dentistry</option>
+                                    <option value="Aesthetic Dentistry">Aesthetic Dentistry</option>
+                                    <option value="Implant Prosthodontics">Implant Prosthodontics</option>
+                                    <option value="General Consultation">General Consultation</option>
                                 </select>
-                                <button type="button" className="w-full bg-primary-navy text-white px-6 py-4 rounded-xl font-bold text-lg hover:bg-primary-accent transition-all shadow-md hover:shadow-lg flex justify-center items-center gap-2 group">
+                                <button type="submit" className="w-full bg-primary-navy text-white px-6 py-4 rounded-xl font-bold text-lg hover:bg-primary-accent transition-all shadow-md hover:shadow-lg flex justify-center items-center gap-2 group">
                                     Book Now
                                     <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />

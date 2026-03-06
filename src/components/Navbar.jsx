@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 
-const Navbar = () => {
+const Navbar = ({ openModal }) => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -45,13 +45,13 @@ const Navbar = () => {
                             ))}
                         </div>
 
-                        <a
-                            href="#appointment"
+                        <button
+                            onClick={(e) => { e.preventDefault(); openModal(); }}
                             className="bg-primary-navy hover:bg-primary-accent text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg flex items-center gap-2"
                         >
                             <Phone size={18} className="text-primary-gold" />
                             <span>Book Appointment</span>
-                        </a>
+                        </button>
                     </div>
 
                     <div className="md:hidden flex items-center">
@@ -79,13 +79,16 @@ const Navbar = () => {
                                 {link.name}
                             </a>
                         ))}
-                        <a
-                            href="#appointment"
-                            className="block mt-4 text-center bg-primary-navy text-white px-6 py-3 rounded-md font-medium"
-                            onClick={() => setIsMobileMenuOpen(false)}
+                        <button
+                            onClick={(e) => {
+                                e.preventDefault();
+                                setIsMobileMenuOpen(false);
+                                openModal();
+                            }}
+                            className="block w-full mt-4 text-center bg-primary-navy text-white px-6 py-3 rounded-md font-medium"
                         >
                             Book Appointment
-                        </a>
+                        </button>
                     </div>
                 </div>
             )}
